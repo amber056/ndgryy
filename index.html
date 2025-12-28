@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的2025年度音乐报告 - QQ音乐</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #0f0f23;
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 100, 200, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(100, 200, 255, 0.1) 0%, transparent 20%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            position: relative;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            color: #1db954;
+            margin-bottom: 10px;
+        }
+        
+        .title {
+            font-size: 2.8rem;
+            background: linear-gradient(90deg, #ff7eb3, #65c2ff, #7afcff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+        
+        .report-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            min-height: 600px;
+        }
+        
+        .page {
+            width: 100%;
+            max-width: 900px;
+            background: rgba(25, 25, 45, 0.9);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            margin-bottom: 30px;
+            display: none;
+            animation: fadeIn 0.8s ease-out;
+            border: 1px solid rgba(100, 100, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .page-number {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            background: rgba(29, 185, 84, 0.2);
+            color: #1db954;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border: 2px solid #1db954;
+        }
+        
+        .page-content {
+            margin-top: 20px;
+        }
+        
+        .page-title {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: #ff7eb3;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .page-title i {
+            background: linear-gradient(45deg, #ff7eb3, #ff65a3);
+            padding: 12px;
+            border-radius: 12px;
+        }
+        
+        .data-highlight {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin: 15px 0;
+            background: linear-gradient(90deg, #ff7eb3, #65c2ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(101, 194, 255, 0.3);
+        }
+        
+        .data-description {
+            font-size: 1.3rem;
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .stat-card {
+            background: rgba(40, 40, 70, 0.7);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(100, 200, 255, 0.1);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(101, 194, 255, 0.2);
+            border-color: rgba(101, 194, 255, 0.3);
+        }
+        
+        .stat-value {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #7afcff;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: #aaa;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(45deg, #ff7eb3, #ff65a3);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 126, 179, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 126, 179, 0.6);
+        }
+        
+        .nav-btn:disabled {
+            background: linear-gradient(45deg, #555, #777);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .nav-btn.prev {
+            background: linear-gradient(45deg, #65c2ff, #2a8cff);
+            box-shadow: 0 5px 15px rgba(101, 194, 255, 0.4);
+        }
+        
+        .nav-btn.prev:hover {
+            box-shadow: 0 8px 20px rgba(101, 194, 255, 0.6);
+        }
+        
+        .chart-container {
+            height: 300px;
+            margin: 30px 0;
+            position: relative;
+        }
+        
+        .keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .keyword {
+            background: linear-gradient(45deg, #ffb347, #ffcc33);
+            color: #333;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            box-shadow: 0 5px 15px rgba(255, 179, 71, 0.3);
+            transition: transform 0.3s;
+        }
+        
+        .keyword:hover {
+            transform: scale(1.1);
+        }
+        
+        .artist-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: rgba(40, 40, 70, 0.7);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .artist-card:hover {
+            border-color: #ff7eb3;
+            transform: translateX(10px);
+        }
+        
+        .artist-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff7eb3, #65c2ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        .artist-info {
+            flex: 1;
+        }
+        
+        .artist-name {
+            font-size: 1.8rem;
+            color: #7afcff;
+            margin-bottom: 8px;
+        }
+        
+        .pixel-character {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 80px;
+            height: 120px;
+            z-index: 100;
+            pointer-events: none;
+        }
+        
+        .pixel-body {
+            position: absolute;
+            bottom: 0;
+            left: 20px;
+            width: 40px;
+            height: 60px;
+            background: #65c2ff;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .pixel-head {
+            position: absolute;
+            bottom: 60px;
+            left: 15px;
+            width: 50px;
+            height: 50px;
+            background: #ffcc99;
+            border-radius: 50%;
+        }
+        
+        .pixel-eye {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #333;
+            border-radius: 50%;
+            top: 15px;
+        }
+        
+        .pixel-eye.left {
+            left: 12px;
+        }
+        
+        .pixel-eye.right {
+            right: 12px;
+        }
+        
+        .pixel-arm {
+            position: absolute;
+            width: 12px;
+            height: 40px;
+            background: #65c2ff;
+            border-radius: 6px;
+            bottom: 40px;
+        }
+        
+        .pixel-arm.left {
+            left: 5px;
+            transform: rotate(30deg);
+        }
+        
+        .pixel-arm.right {
+            right: 5px;
+            transform: rotate(-30deg);
+        }
+        
+        .pixel-leg {
+            position: absolute;
+            width: 15px;
+            height: 40px;
+            background: #2a8cff;
+            border-radius: 7px 7px 0 0;
+            bottom: 0;
+        }
+        
+        .pixel-leg.left {
+            left: 22px;
+        }
+        
+        .pixel-leg.right {
+            right: 22px;
+        }
+        
+        .decoration {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.5;
+            z-index: -1;
+        }
+        
+        .music-note {
+            position: absolute;
+            color: #ff7eb3;
+            animation: float 6s infinite ease-in-out;
+        }
+        
+        .music-note:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        
+        .music-note:nth-child(2) {
+            top: 20%;
+            right: 10%;
+            animation-delay: 1s;
+            color: #65c2ff;
+        }
+        
+        .music-note:nth-child(3) {
+            bottom: 30%;
+            left: 15%;
+            animation-delay: 2s;
+            color: #7afcff;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #ff7eb3, #65c2ff);
+            border-radius: 4px;
+            width: 10%;
+            transition: width 0.5s ease;
+        }
+        
+        .genre-tag {
+            display: inline-block;
+            background: linear-gradient(45deg, #9d50bb, #6e48aa);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin: 8px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .genre-tag:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(157, 80, 187, 0.4);
+        }
+        
+        .genre-tag.highlight {
+            background: linear-gradient(45deg, #ff7eb3, #ff65a3);
+            font-size: 1.3rem;
+            padding: 15px 30px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .pixel-character {
+            animation: bounce 2s infinite ease-in-out;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .page {
+                padding: 25px 20px;
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+            
+            .data-highlight {
+                font-size: 2.5rem;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .interactive-hint {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: #aaa;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <i class="fab fa-qq"></i> QQ音乐
+            </div>
+            <h1 class="title">我的2025年度音乐报告</h1>
+            <p class="subtitle">记录每一刻的旋律，珍藏每一份感动</p>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="page-progress"></div>
+        </div>
+        
+        <div class="report-container">
+            <!-- 页面1: 开始使用时间 -->
+            <div class="page active" id="page1">
+                <div class="page-number">1</div>
+                <h2 class="page-title"><i class="fas fa-calendar-alt"></i> 音乐之旅的起点</h2>
+                <div class="page-content">
+                    <div class="data-highlight">2019年2月19日</div>
+                    <p class="data-description">这是你开始使用QQ音乐的日子，从那天起，音乐成为了你生活中不可或缺的一部分。</p>
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <div class="stat-value">6年+</div>
+                            <div class="stat-label">音乐相伴时光</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">2,419天</div>
+                            <div class="stat-label">累计使用天数</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">∞</div>
+                            <div class="stat-label">无限音乐可能</div>
+                        </div>
+                    </div>
+                    <div class="interactive-hint">
+                        <i class="fas fa-mouse-pointer"></i> 试试悬停在这些卡片上
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 页面2: 年度听歌数据 -->
+            <div class="page" id="page2">
+                <div class="page-number">2</div>
+                <h2 class="page-title"><i class="fas fa-music"></i> 我的年度听歌数据</h2>
+                <div class="page-content">
+                    <div class="data-highlight">597小时34分钟</div>
+                    <p class="data-description">2025年，你共聆听了 <span style="color:#ff7eb3; font-weight:bold">1614首</span> 歌曲，使用了 <span style="color:#65c2ff; font-weight:bold">284天</span>，超过了 <span style="color:#7afcff; font-weight:bold">95.91%</span> 的QQ音乐用户！</p>
+                    
+                    <div class="stats-container">
+                        <div class="stat-card" id="song-count">
+                            <div class="stat-value">1,614</div>
+                            <div class="stat-label">歌曲总数</div>
+                        </div>
+                        <div class="stat-card" id="listen-time">
+                            <div class="stat-value">597h 34m</div>
+                            <div class="stat-label">收听时长</div>
+                        </div>
+                        <div class="stat-card" id="active-days">
+                            <div class="stat-value">284天</div>
+                            <div class="stat-label">活跃天数</div>
+                        </div>
+                        <div class="stat-card" id="user-rank">
+                            <div class="stat-value">95.91%</div>
+                            <div class="stat-label">超过用户</div>
+                        </div>
+                    </div>
+                    
+                    <canvas id="usageChart" class="chart-container"></canvas>
+                </div>
+            </div>
+            
+            <!-- 页面3: 月度听歌时长 -->
+            <div class="page" id="page3">
+                <div class="page-number">3</div>
+                <h2 class="page-title"><i class="fas fa-chart-line"></i> 月度听歌时长</h2>
+                <div class="page-content">
+                    <p class="data-description">2025年每个月，你都在与不同的音乐人相遇，五月是你最沉浸于音乐的月份。</p>
+                    
+                    <div class="chart-container">
+                        <canvas id="monthlyChart"></canvas>
+                    </div>
+                    
+                    <div class="interactive-hint">
+                        <i class="fas fa-hand-point-up"></i> 点击图表中的柱状图查看详情
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 页面4: 年度成就 -->
+            <div class="page" id="page4">
+                <div class="page-number">4</div>
+                <h2 class="page-title"><i class="fas fa-trophy"></i> 年度成就</h2>
+                <div class="page-content">
+                    <div class="data-highlight" style="font-size: 3rem; color: #ffcc00;">听歌全勤王</div>
+                    <p class="data-description">恭喜你！在2025年，你几乎每天都在听歌，这份坚持让你获得了"听歌全勤王"的称号！</p>
+                    
+                    <div style="text-align: center; margin: 40px 0;">
+                        <div style="font-size: 8rem; color: #ffcc00; margin-bottom: 20px;">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div style="font-size: 1.5rem; color: #ccc; max-width: 600px; margin: 0 auto;">
+                            全年284天都在听歌，你用实际行动证明了音乐是你生活中不可或缺的一部分
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 页面5: 年度歌手 -->
+            <div class="page" id="page5">
+                <div class="page-number">5</div>
+                <h2 class="page-title"><i class="fas fa-user-circle"></i> 年度最爱歌手</h2>
+                <div class="page-content">
+                    <div class="artist-card">
+                        <div class="artist-avatar">Zy</div>
+                        <div class="artist-info">
+                            <div class="artist-name">Zy</div>
+                            <p class="data-description">2025年，你收听了Zy长达 <span style="color:#ff7eb3; font-weight:bold">14小时42分钟</span>，成为了TA的忠实粉丝！</p>
+                            <div style="margin-top: 15px;">
+                                <span style="background: #ff7eb3; color: #000; padding: 8px 15px; border-radius: 20px; font-weight: bold;">
+                                    <i class="fas fa-heart"></i> 忠实粉丝
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 40px;">
+                        <h3 style="color: #65c2ff; margin-bottom: 20px; font-size: 1.5rem;">2025音乐伙伴</h3>
+                        
+                        <div class="artist-card" style="background: rgba(255, 126, 179, 0.1);">
+                            <div class="artist-avatar" style="background: linear-gradient(45deg, #ff7eb3, #ff65a3);">拓</div>
+                            <div class="artist-info">
+                                <div class="artist-name">拓金Takuau</div>
+                                <p class="data-description">淡出耳畔 - 曾经的热爱，现在的回忆</p>
+                            </div>
+                        </div>
+                        
+                        <div class="artist-card" style="background: rgba(101, 194, 255, 0.1);">
+                            <div class="artist-avatar" style="background: linear-gradient(45deg, #65c2ff, #2a8cff);">N</div>
+                            <div class="artist-info">
+                                <div class="artist-name">Nbsplv</div>
+                                <p class="data-description">夜晚歌手 & 邂逅新欢 - 夜晚的陪伴与新发现的惊喜</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 页面6: 年度专辑 -->
+            <div class="page" id="page6">
+                <div class="page-number">6</div>
+                <h2 class="page-title"><i class="fas fa-compact-disc"></i> 年度专辑</h2>
+                <div class="page-content">
+                    <div class="data-highlight">《Ready for the world》</div>
+                    <p class="data-description">这张专辑在2025年陪伴了你 <span style="color:#ff7eb3; font-weight:bold">3小时56分钟</span>，在相同的旋律里，你与 <span style="color:#65c2ff; font-weight:bold">42,648人</span> 相遇。</p>
+                    
+                    <div style="display: flex; align-items: center; gap: 30px; margin: 40px 0; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 250px;">
+                            <div style="width: 100%; height: 250px; background: linear-gradient(135deg, #ff7eb3, #65c2ff); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: bold; color: white; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);">
+                                Ready for the world
+                            </div>
+                        </div>
+                        <div style="flex: 1; min-width: 250px;">
+                            <div class="stat-card">
+                                <div class="stat-value">3h 56m</div>
+                                <div class="stat-label">聆听时长</div>
+                            </div>
+                            <div class="stat-card" style="margin-top: 20px;">
+                                <div class="stat-value">42,648</div>
+                                <div class="stat-label">共同聆听人数</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 页面7: 年度循环歌曲 -->
+            <div class="page" id="page7">
+                <div class="page-number">7</div>
+                <h2 class="page-title"><i class="fas fa-redo-alt"></i> 年度循环歌曲</h2>
+                <div class="page-content">
+                    <div class="data-highlight">《Stray wav (slowed)》</div>
+                    <p class="data-description">这首歌你在2025年循环了 <span style="color:#ff7eb3; font-weight:bold">147次</span>，总共聆听了 <span style="color:#65c2ff; font-weight:bold">4小时23分钟</span>。在 <span style="color:#7afcff; font-weight:bold">5月25日</span> 这一天，你更是循环了 <span style="color:#ff7eb3; font-weight:bold">53次</span>！</p>
+                    
+                    <div class="chart-container">
+                        <canvas id="loopChart"></canvas>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 30px;">
+                        <div style="display: inline-block; background: rgba(255, 126, 179, 0.2); padding: 15px 30px; border-radius: 50px; border: 2px dashed #ff7eb3;">
+                            <div style="font-size: 1.2rem; color: #ff7eb3;">
+                                <i class="fas fa-calendar-day"></i> 5月25日 · 单日循环53次
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 页面8: 年度关键词 -->
+            <div class="page" id="page8">
+                <div class="page-number">8</div>
+                <h2 class="page-title"><i class="fas fa-key"></i> 年度关键词</h2>
+                <div class="page-content">
+                    <p class="data-description">这些是你2025年歌词中出现频率最高的词汇，它们反映了你这一年的心境与情感。</p>
+                    
+                    <div class="keywords">
+                        <div class="keyword">want<br><span style="font-size: 1rem;">3,658次</span></div>
+                        <div class="keyword" style="background: linear-gradient(45deg, #65c2ff, #2a8cff);">baby<br><span style="font-size: 1rem;">3,079次</span></div>
+                        <div class="keyword" style="background: linear-gradient(45deg, #7afcff, #2af0ff);">feel<br><span style="font-size: 1rem;">1,694次</span></div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <canvas id="keywordChart"></canvas>
+                    </div>
+                    
+                    <div style="margin-top: 30px; font-size: 1.1rem; color: #ccc; line-height: 1.6; background: rgba(40, 40, 70, 0.7); padding: 20px; border-radius: 15px; border-left: 5px solid #ff7eb3;">
+                        <i class="fas fa-lightbulb" style="color: #ffcc00; margin-right: 10px;"></i>
+                        这些关键词揭示了你在2025年对情感、渴望和感受的深度探索，音乐是你表达和探索这些情感的重要方式。
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 页面9: 年度曲风 -->
+            <div class="page" id="page9">
+                <div class="page-number">9</div>
+                <h2 class="page-title"><i class="fas fa-guitar"></i> 年度曲风</h2>
+                <div class="page-content">
+                    <div class="data-highlight">23种曲风</div>
+                    <p class="data-description">2025年，你探索了23种不同的音乐曲风，展现了广泛的音乐品味。</p>
+                    
+                    <div style="text-align: center; margin: 40px 0;">
+                        <div class="genre-tag highlight">电子</div>
+                        <p class="data-description" style="margin-top: 20px;">这是你2025年最爱的曲风！电子音乐的律动与节奏深深吸引着你。</p>
+                    </div>
+                    
+                    <div style="text-align: center;">
+                        <div class="genre-tag">流行</div>
+                        <div class="genre-tag">摇滚</div>
+                        <div class="genre-tag">嘻哈</div>
+                        <div class="genre-tag">R&B</div>
+                        <div class="genre-tag">爵士</div>
+                        <div class="genre-tag">古典</div>
+                        <div class="genre-tag">乡村</div>
+                        <div class="genre-tag">民谣</div>
+                        <div class="genre-tag">金属</div>
+                        <div class="genre-tag">朋克</div>
+                        <div class="genre-tag">放克</div>
+                        <div class="genre-tag">灵魂乐</div>
+                        <div class="genre-tag">雷鬼</div>
+                        <div class="genre-tag">蓝调</div>
+                        <div class="genre-tag">世界音乐</div>
+                        <div class="genre-tag">电影原声</div>
+                        <div class="genre-tag">实验音乐</div>
+                    </div>
+                    
+                    <div class="interactive-hint">
+                        <i class="fas fa-mouse-pointer"></i> 悬停在曲风标签上看看效果
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 页面10: 深夜最爱歌曲 -->
+            <div class="page" id="page10">
+                <div class="page-number">10</div>
+                <h2 class="page-title"><i class="fas fa-moon"></i> 深夜最爱歌曲</h2>
+                <div class="page-content">
+                    <div class="data-highlight">《Let Me Think About ...》</div>
+                    <p class="data-description">当夜晚降临，世界安静下来，这首歌成为了你深夜沉思时最好的陪伴。</p>
+                    
+                    <div style="display: flex; align-items: center; justify-content: center; margin: 40px 0;">
+                        <div style="position: relative; width: 300px; height: 300px;">
+                            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #0a0a1a, #1a1a3a); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-direction: column; box-shadow: 0 0 50px rgba(101, 194, 255, 0.3);">
+                                <div style="font-size: 3rem; color: #65c2ff; margin-bottom: 20px;">
+                                    <i class="fas fa-moon"></i>
+                                </div>
+                                <div style="font-size: 1.5rem; color: #fff; text-align: center; padding: 0 20px;">
+                                    Let Me Think About ...
+                                </div>
+                                <div style="margin-top: 30px; color: #aaa; font-size: 1.1rem;">
+                                    深夜专属旋律
+                                </div>
+                            </div>
+                            
+                            <div class="music-note" style="top: -20px; left: 50%; transform: translateX(-50%); animation-delay: 0s;">
+                                <i class="fas fa-music"></i>
+                            </div>
+                            <div class="music-note" style="bottom: -20px; right: 30%; animation-delay: 1s;">
+                                <i class="fas fa-music"></i>
+                            </div>
+                            <div class="music-note" style="top: 30%; right: -20px; animation-delay: 2s;">
+                                <i class="fas fa-music"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 页面11: 年度总结 -->
+            <div class="page" id="page11">
+                <div class="page-number">11</div>
+                <h2 class="page-title"><i class="fas fa-star"></i> 年度总结</h2>
+                <div class="page-content">
+                    <div class="data-highlight" style="font-size: 2.8rem;">律动哲思舞者</div>
+                    
+                    <div style="background: linear-gradient(135deg, rgba(255, 126, 179, 0.1), rgba(101, 194, 255, 0.1)); padding: 30px; border-radius: 20px; margin: 30px 0; border-left: 5px solid #ff7eb3;">
+                        <p style="font-size: 1.4rem; line-height: 1.6; color: #fff;">
+                            你是一位情感深邃的音乐探索家，在律动节奏与静谧沉思间优雅漫游，灵魂深处蕴藏诗意的幻想与坚韧的灵性风骨。
+                        </p>
+                    </div>
+                    
+                    <div style="text-align: center; margin: 50px 0;">
+                        <div style="font-size: 1.8rem; color: #7afcff; margin-bottom: 20px;">
+                            <i class="fas fa-quote-left"></i> 愿你在新的年份里轻盈前行，每一刻律动都为生命图景添上诗意的星辰。 <i class="fas fa-quote-right"></i>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: center; margin-top: 40px;">
+                        <div class="stat-card" style="max-width: 400px; text-align: center;">
+                            <div class="stat-value">2025</div>
+                            <div class="stat-label">音乐旅程</div>
+                            <div style="margin-top: 20px; font-size: 1.1rem; color: #ccc;">
+                                感谢音乐陪伴你的每一天<br>
+                                期待2026年更多美好旋律
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button class="nav-btn prev" id="prev-btn" disabled>
+                <i class="fas fa-chevron-left"></i> 上一页
+            </button>
+            <button class="nav-btn" id="next-btn">
+                下一页 <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- 像素小人 -->
+    <div class="pixel-character">
+        <div class="pixel-head">
+            <div class="pixel-eye left"></div>
+            <div class="pixel-eye right"></div>
+        </div>
+        <div class="pixel-body"></div>
+        <div class="pixel-arm left"></div>
+        <div class="pixel-arm right"></div>
+        <div class="pixel-leg left"></div>
+        <div class="pixel-leg right"></div>
+    </div>
+    
+    <!-- 装饰元素 -->
+    <div class="decoration music-note">
+        <i class="fas fa-music"></i>
+    </div>
+    <div class="decoration music-note">
+        <i class="fas fa-music"></i>
+    </div>
+    <div class="decoration music-note">
+        <i class="fas fa-music"></i>
+    </div>
+
+    <script>
+        // 页面数据
+        const pageData = [
+            { id: 1, title: "音乐之旅的起点" },
+            { id: 2, title: "我的年度听歌数据" },
+            { id: 3, title: "月度听歌时长" },
+            { id: 4, title: "年度成就" },
+            { id: 5, title: "年度最爱歌手" },
+            { id: 6, title: "年度专辑" },
+            { id: 7, title: "年度循环歌曲" },
+            { id: 8, title: "年度关键词" },
+            { id: 9, title: "年度曲风" },
+            { id: 10, title: "深夜最爱歌曲" },
+            { id: 11, title: "年度总结" }
+        ];
+        
+        const monthlyData = [
+            { month: "一月", artist: "7UK DJ", hours: 10, minutes: 6, color: "#ff7eb3" },
+            { month: "二月", artist: "ZIZZ STUDIO", hours: 35, minutes: 46, color: "#65c2ff" },
+            { month: "三月", artist: "EXO", hours: 50, minutes: 4, color: "#7afcff" },
+            { month: "四月", artist: "Zy", hours: 68, minutes: 26, color: "#ffb347" },
+            { month: "五月", artist: "$uNDOWN", hours: 106, minutes: 8, color: "#9d50bb" },
+            { month: "六月", artist: "停留于7的位置", hours: 81, minutes: 0, color: "#ff7eb3" },
+            { month: "七月", artist: "NBsplv", hours: 28, minutes: 51, color: "#65c2ff" },
+            { month: "八月", artist: "变奏的梦想", hours: 45, minutes: 54, color: "#7afcff" },
+            { month: "九月", artist: "变奏的梦想", hours: 74, minutes: 22, color: "#ffb347" },
+            { month: "十月", artist: "jennifer Lopez", hours: 41, minutes: 10, color: "#9d50bb" },
+            { month: "十一月", artist: "Newweis", hours: 33, minutes: 19, color: "#ff7eb3" },
+            { month: "十二月", artist: "TGHY", hours: 22, minutes: 22, color: "#65c2ff" }
+        ];
+        
+        // 当前页面索引
+        let currentPage = 1;
+        const totalPages = pageData.length;
+        
+        // DOM元素
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBar = document.getElementById('page-progress');
+        
+        // 初始化页面
+        function initPage() {
+            updateNavigation();
+            updateProgressBar();
+            initCharts();
+            setupInteractions();
+        }
+        
+        // 更新导航按钮状态
+        function updateNavigation() {
+            prevBtn.disabled = currentPage === 1;
+            nextBtn.disabled = currentPage === totalPages;
+            
+            if (currentPage === totalPages) {
+                nextBtn.innerHTML = '重新开始 <i class="fas fa-redo"></i>';
+            } else {
+                nextBtn.innerHTML = '下一页 <i class="fas fa-chevron-right"></i>';
+            }
+        }
+        
+        // 更新进度条
+        function updateProgressBar() {
+            const progress = (currentPage / totalPages) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+        
+        // 切换到指定页面
+        function goToPage(pageNum) {
+            // 隐藏当前页面
+            document.querySelector('.page.active').classList.remove('active');
+            
+            // 显示目标页面
+            document.getElementById(`page${pageNum}`).classList.add('active');
+            
+            // 更新当前页面索引
+            currentPage = pageNum;
+            
+            // 更新导航和进度条
+            updateNavigation();
+            updateProgressBar();
+            
+            // 更新像素小人的动画
+            updatePixelCharacter();
+        }
+        
+        // 下一页
+        function nextPage() {
+            if (currentPage < totalPages) {
+                goToPage(currentPage + 1);
+            } else {
+                // 如果已经是最后一页，则回到第一页
+                goToPage(1);
+            }
+        }
+        
+        // 上一页
+        function prevPage() {
+            if (currentPage > 1) {
+                goToPage(currentPage - 1);
+            }
+        }
+        
+        // 初始化图表
+        function initCharts() {
+            // 月度听歌时长图表
+            const monthlyCtx = document.getElementById('monthlyChart').getContext('2d');
+            const monthlyHours = monthlyData.map(item => item.hours + item.minutes / 60);
+            const monthlyColors = monthlyData.map(item => item.color);
+            
+            const monthlyChart = new Chart(monthlyCtx, {
+                type: 'bar',
+                data: {
+                    labels: monthlyData.map(item => item.month),
+                    datasets: [{
+                        label: '听歌时长 (小时)',
+                        data: monthlyHours,
+                        backgroundColor: monthlyColors,
+                        borderColor: monthlyColors.map(color => color.replace('0.8', '1')),
+                        borderWidth: 2,
+                        borderRadius: 10,
+                        hoverBackgroundColor: monthlyColors.map(color => {
+                            // 提高亮度作为悬停效果
+                            const r = parseInt(color.slice(1, 3), 16);
+                            const g = parseInt(color.slice(3, 5), 16);
+                            const b = parseInt(color.slice(5, 7), 16);
+                            return `rgb(${Math.min(r+30, 255)}, ${Math.min(g+30, 255)}, ${Math.min(b+30, 255)})`;
+                        })
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            labels: {
+                                color: '#fff',
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const monthIndex = context.dataIndex;
+                                    const artist = monthlyData[monthIndex].artist;
+                                    const hours = monthlyData[monthIndex].hours;
+                                    const minutes = monthlyData[monthIndex].minutes;
+                                    return [`${artist}`, `时长: ${hours}小时${minutes}分钟`];
+                                }
+                            },
+                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                            titleColor: '#ff7eb3',
+                            bodyColor: '#fff'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#aaa',
+                                font: {
+                                    size: 12
+                                }
+                            },
+                            title: {
+                                display: true,
+                                text: '小时',
+                                color: '#aaa'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#aaa',
+                                font: {
+                                    size: 12
+                                }
+                            }
+                        }
+                    },
+                    onClick: (evt, elements) => {
+                        if (elements.length > 0) {
+                            const index = elements[0].index;
+                            const month = monthlyData[index].month;
+                            const artist = monthlyData[index].artist;
+                            const hours = monthlyData[index].hours;
+                            const minutes = monthlyData[index].minutes;
+                            
+                            // 显示一个简单的提示
+                            alert(`在${month}，你主要收听${artist}的音乐，共聆听了${hours}小时${minutes}分钟。`);
+                        }
+                    }
+                }
+            });
+            
+            // 循环歌曲图表
+            const loopCtx = document.getElementById('loopChart').getContext('2d');
+            const loopChart = new Chart(loopCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['5月25日循环次数', '其他时间循环次数'],
+                    datasets: [{
+                        data: [53, 94], // 53次在5月25日，其他94次
+                        backgroundColor: [
+                            '#ff7eb3',
+                            '#65c2ff'
+                        ],
+                        borderColor: [
+                            '#ff7eb3',
+                            '#65c2ff'
+                        ],
+                        borderWidth: 3,
+                        hoverOffset: 15
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#fff',
+                                font: {
+                                    size: 14
+                                },
+                                padding: 20
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.parsed;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = Math.round((value / total) * 100);
+                                    return `${label}: ${value}次 (${percentage}%)`;
+                                }
+                            },
+                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                            titleColor: '#ff7eb3',
+                            bodyColor: '#fff'
+                        }
+                    },
+                    cutout: '60%'
+                }
+            });
+            
+            // 关键词图表
+            const keywordCtx = document.getElementById('keywordChart').getContext('2d');
+            const keywordChart = new Chart(keywordCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['want', 'baby', 'feel'],
+                    datasets: [{
+                        label: '出现频率',
+                        data: [3658, 3079, 1694],
+                        backgroundColor: 'rgba(255, 126, 179, 0.2)',
+                        borderColor: '#ff7eb3',
+                        pointBackgroundColor: '#ff7eb3',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#ff7eb3',
+                        pointRadius: 6,
+                        pointHoverRadius: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            pointLabels: {
+                                color: '#fff',
+                                font: {
+                                    size: 16
+                                }
+                            },
+                            ticks: {
+                                display: false,
+                                backdropColor: 'transparent'
+                            },
+                            beginAtZero: true
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+        
+        // 设置交互效果
+        function setupInteractions() {
+            // 统计卡片悬停效果
+            const statCards = document.querySelectorAll('.stat-card');
+            statCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                    this.style.boxShadow = '0 15px 25px rgba(101, 194, 255, 0.2)';
+                    this.style.borderColor = 'rgba(101, 194, 255, 0.3)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = 'none';
+                    this.style.borderColor = 'rgba(100, 200, 255, 0.1)';
+                });
+            });
+            
+            // 关键词悬停效果
+            const keywords = document.querySelectorAll('.keyword');
+            keywords.forEach(keyword => {
+                keyword.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.1)';
+                });
+                
+                keyword.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+            
+            // 曲风标签悬停效果
+            const genreTags = document.querySelectorAll('.genre-tag');
+            genreTags.forEach(tag => {
+                tag.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.1)';
+                    this.style.boxShadow = '0 5px 15px rgba(157, 80, 187, 0.4)';
+                });
+                
+                tag.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                    this.style.boxShadow = 'none';
+                });
+            });
+        }
+        
+        // 更新像素小人动画
+        function updatePixelCharacter() {
+            const pixelCharacter = document.querySelector('.pixel-character');
+            
+            // 根据页面改变小人的颜色
+            const colors = ['#65c2ff', '#ff7eb3', '#7afcff', '#ffb347', '#9d50bb'];
+            const colorIndex = (currentPage - 1) % colors.length;
+            const newColor = colors[colorIndex];
+            
+            document.querySelector('.pixel-body').style.background = newColor;
+            document.querySelectorAll('.pixel-arm').forEach(arm => {
+                arm.style.background = newColor;
+            });
+            
+            // 添加一个跳动动画
+            pixelCharacter.style.animation = 'none';
+            setTimeout(() => {
+                pixelCharacter.style.animation = 'bounce 2s infinite ease-in-out';
+            }, 10);
+        }
+        
+        // 事件监听
+        prevBtn.addEventListener('click', prevPage);
+        nextBtn.addEventListener('click', nextPage);
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+</html>
